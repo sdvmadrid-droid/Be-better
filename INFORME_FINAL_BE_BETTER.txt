@@ -1,0 +1,26 @@
+BE BETTER — INFORME DE INTEGRACIÓN Y VALIDACIÓN
+
+Cambios realizados
+1. Recuperado charts.js original desde los archivos compartidos previamente; no se sustituyó por un stub.
+2. Añadida la vista #view-perfil y el contenedor #profile-content, que eran requeridos por renderProfileView() en app.js.
+3. Conectados los accesos «Perfil y datos» de escritorio y móvil a data-nav="perfil".
+4. Añadido el acceso Perfil a la barra inferior móvil y ajustada su cuadrícula a seis columnas. Be Better AI permanece accesible desde el acceso dedicado superior y el menú lateral.
+5. Creados manifest.json, icon.svg y service-worker.js funcionales para completar las ocho rutas locales acordadas.
+6. Service Worker con precaché del app shell, limpieza de cachés antiguas y fallback de navegación offline.
+
+Pruebas automatizadas
+- Servicios / persistencia / DEMO / importación / validación de series: 18/18 superadas.
+- Motor de gráficos / API / anillo SVG: 5/5 superadas.
+- Integración HTML / IDs / siete destinos / siete vistas / recursos / perfil / CSS / Service Worker: 9/9 superadas.
+- Total: 32/32 comprobaciones automatizadas y estáticas superadas.
+- node --check: app.js, services.js, charts.js y service-worker.js sin errores de sintaxis.
+- manifest.json parseado correctamente.
+
+Limitación de pruebas de navegador
+Se intentó ejecutar Chromium mediante Playwright tanto con file:// como con localhost. El entorno devolvió ERR_BLOCKED_BY_ADMINISTRATOR en ambos casos antes de cargar la página. No se pudo comprobar visualmente la interacción real, el responsive mediante renderizado, ni el registro del Service Worker en un navegador. No se declara esa parte como superada.
+
+Recomendación antes de publicar
+Probar el ZIP extraído en HTTPS (GitHub Pages sirve para validar PWA) y realizar una primera apertura con datos vacíos. Antes de importar o borrar datos personales, exportar una copia de seguridad.
+
+IA
+El módulo Be Better AI continúa expresamente en modo local de demostración. No incluye una API key ni realiza llamadas directas a OpenAI.
