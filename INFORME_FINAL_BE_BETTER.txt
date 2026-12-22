@@ -3,9 +3,9 @@ Fecha: 22/12/2026
 
 CAMBIOS
 1. Nueva sección «Plan semanal» accesible desde la navegación de escritorio y móvil.
-2. Incorporación de la estructura de lunes a domingo: horarios de levantarse y desayuno, clases UFV, desplazamientos, comidas, meriendas, entrenamientos alternos A/B, estudio, tiempo de Rocket League, cenas, descanso y recordatorios de hidratación.
+2. Incorporación de la estructura semanal y de tres sesiones de fuerza de cuerpo completo (lunes, miércoles y viernes), con alternancia A/B: semana 1 A/B/A y semana 2 B/A/B.
 3. Se incluyen las pautas alimentarias generales que constan en el calendario, sin inventar platos de comidas principales.
-4. Se documenta el contenido personal trasladado en CONFIGURACION_PERSONAL_BE_BETTER.txt.
+4. Se documenta el contenido personal trasladado en CONFIGURACION_PERSONAL_BE_BETTER.txt. Las plantillas iniciales antiguas se migran de forma conservadora a A/B solo si siguen intactas; se conservan los registros históricos y las rutinas personalizadas.
 
 INTEGRIDAD DE DATOS
 - iCloud Calendar se consultó en modo de lectura. No se modificó ningún evento.
