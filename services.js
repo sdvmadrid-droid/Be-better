@@ -895,6 +895,73 @@
       };
     },
 
+    createPersonalState() {
+      const now = new Date().toISOString();
+      const profile = {
+        ...createDefaultProfile(),
+        name: 'Samuel',
+        goalSummary: 'Ganar masa muscular de forma progresiva y mantener constancia.',
+        heightCm: 189,
+        currentWeight: 67.3,
+        targetWeight: 77,
+        restDaysOfWeek: [0, 2, 4, 6], // Martes, jueves, sábado y domingo
+        defaultRestTimerSec: 90,
+        creatineTargetG: 5
+      };
+      const routines = [
+        {
+          id: 'rt_personal_monday', name: 'Lunes · Tren superior A', type: 'strength',
+          scheduledDays: [1], estimatedDurationMin: 50,
+          notes: 'Plantilla inicial editable. Tres series por ejercicio; trabajar cerca del fallo técnico, sin sacrificar la técnica.', isDemo: false,
+          exercises: [
+            { id: 'ex_p_mon_1', name: 'Press de banca con barra', muscleGroup: 'Pecho', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: 'Registrar el peso real al comenzar.' },
+            { id: 'ex_p_mon_2', name: 'Remo con mancuerna a una mano', muscleGroup: 'Espalda', targetSets: 3, targetReps: '8-12 por lado', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_mon_3', name: 'Press militar con mancuernas', muscleGroup: 'Hombros', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_mon_4', name: 'Curl de bíceps con mancuernas', muscleGroup: 'Bíceps', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_mon_5', name: 'Extensión de tríceps con mancuerna', muscleGroup: 'Tríceps', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' }
+          ]
+        },
+        {
+          id: 'rt_personal_wednesday', name: 'Miércoles · Tren inferior y core', type: 'strength',
+          scheduledDays: [3], estimatedDurationMin: 50,
+          notes: 'Plantilla inicial editable. Ajustar el rango y la carga a tu nivel actual.', isDemo: false,
+          exercises: [
+            { id: 'ex_p_wed_1', name: 'Sentadilla goblet con mancuerna', muscleGroup: 'Piernas', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 120, notes: '' },
+            { id: 'ex_p_wed_2', name: 'Peso muerto rumano con mancuernas', muscleGroup: 'Isquios y glúteos', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: '' },
+            { id: 'ex_p_wed_3', name: 'Zancadas con mancuernas', muscleGroup: 'Piernas', targetSets: 3, targetReps: '8-12 por pierna', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_wed_4', name: 'Elevación de gemelos', muscleGroup: 'Gemelos', targetSets: 3, targetReps: '12-20', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_wed_5', name: 'Plancha', muscleGroup: 'Core', targetSets: 3, targetReps: '30-60 s', targetWeightKg: 0, restSec: 45, notes: '' }
+          ]
+        },
+        {
+          id: 'rt_personal_friday', name: 'Viernes · Tren superior B', type: 'strength',
+          scheduledDays: [5], estimatedDurationMin: 50,
+          notes: 'Plantilla inicial editable. Tres series por ejercicio; progresar gradualmente.', isDemo: false,
+          exercises: [
+            { id: 'ex_p_fri_1', name: 'Press inclinado con mancuernas', muscleGroup: 'Pecho', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: '' },
+            { id: 'ex_p_fri_2', name: 'Remo con barra', muscleGroup: 'Espalda', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_fri_3', name: 'Elevaciones laterales', muscleGroup: 'Hombros', targetSets: 3, targetReps: '12-15', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_fri_4', name: 'Curl martillo', muscleGroup: 'Bíceps', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_fri_5', name: 'Flexiones', muscleGroup: 'Pecho y tríceps', targetSets: 3, targetReps: '8-15', targetWeightKg: 0, restSec: 60, notes: 'Dejar 1-2 repeticiones en reserva si la técnica se deteriora.' }
+          ]
+        }
+      ];
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        meta: { onboardingCompleted: true, hasDemoData: false, demoBannerDismissed: true, demoWaterAmounts: {}, demoSupplementEntries: {}, createdAt: now, updatedAt: now, lastSyncAt: null, personalSetupVersion: 1 },
+        profile, routines, activeSession: null, workoutLogs: [], mealLogs: [], waterLogs: {},
+        supplements: [{ id: 'sup_creatine_personal', name: 'Creatina monohidrato', dose: '5 g', timeHint: 'A diario, con una comida o el batido', isCore: true, isDemo: false }],
+        supplementLogs: {},
+        habits: [
+          { id: 'habit_personal_training', name: 'Entrenamiento o actividad planificada', description: 'Completar la sesión prevista o respetar el descanso.', frequency: 'daily', isDemo: false },
+          { id: 'habit_personal_water', name: 'Cumplir objetivo de agua', description: 'Registrar el agua consumida durante el día.', frequency: 'daily', isDemo: false },
+          { id: 'habit_personal_nutrition', name: 'Seguir la planificación de comidas', description: 'Mantener las comidas y cantidades acordadas.', frequency: 'daily', isDemo: false },
+          { id: 'habit_personal_creatine', name: 'Tomar creatina', description: 'Registrar la toma diaria de creatina.', frequency: 'daily', isDemo: false }
+        ],
+        habitLogs: {}, weightLogs: [], measurements: [], activities: [], aiMessages: [createWelcomeMessage()]
+      };
+    },
+
     createSeedState() {
       const now = new Date().toISOString();
       const seed = buildDemoPayload();
@@ -1156,15 +1223,27 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
+          const personal = DemoData.createPersonalState();
+          this.save(personal);
           return {
-            state: DemoData.createEmptyState(),
+            state: personal,
             persisted: true,
             isFirstRun: true,
-            needsOnboarding: true
+            needsOnboarding: false,
+            isPersonalSetup: true
           };
         }
         const parsed = JSON.parse(raw);
-        const state = normalizeState(parsed);
+        let state = normalizeState(parsed);
+        const hasUserContent = state.routines.length || state.workoutLogs.length || state.mealLogs.length ||
+          state.habits.length || state.weightLogs.length || state.measurements.length ||
+          Object.keys(state.waterLogs || {}).length || state.profile.name || state.profile.currentWeight !== null;
+        // Migración segura: solo inicializa el perfil personal si el almacenamiento previo está realmente vacío.
+        if (!state.meta.personalSetupVersion && !hasUserContent && !state.meta.hasDemoData) {
+          state = DemoData.createPersonalState();
+          this.save(state);
+          return { state, persisted: true, isFirstRun: false, needsOnboarding: false, isPersonalSetup: true };
+        }
         return {
           state,
           persisted: true,

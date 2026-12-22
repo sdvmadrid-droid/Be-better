@@ -21,7 +21,7 @@
     StorageAdapter
   } = Services;
 
-  const VALID_VIEWS = new Set(['inicio', 'entrenamiento', 'nutricion', 'habitos', 'progreso', 'perfil', 'ai']);
+  const VALID_VIEWS = new Set(['inicio', 'agenda', 'entrenamiento', 'nutricion', 'habitos', 'progreso', 'perfil', 'ai']);
 
   // Orden de visualización español (Lun -> Dom) mapeado a getDay() de JavaScript (0 = Dom ... 6 = Sáb)
   const DAY_ORDER_ES = [
@@ -1844,6 +1844,26 @@ function formatElapsedCompact(startedAt) {
       bodyHtml +
       `</div>`
     );
+  }
+
+  function renderWeeklyPlan() {
+    const el = document.getElementById('weekly-plan-content');
+    if (!el) return;
+    const days = [
+      {name:'Lunes',items:[['07:30','Levantarse y prepararse'],['08:00','Desayuno + batido, zumo y café'],['10:05–15:00','UFV · clases'],['15:40–16:10','Comida principal'],['16:50–17:40','Fuerza · A o B según rotación'],['17:40','Merienda postentreno para llevar'],['18:00–21:30','Casa de los abuelos · cena allí'],['21:45–22:45','Estudio / trabajos']]},
+      {name:'Martes',items:[['07:00','Levantarse'],['07:15','Desayuno + batido y creatina'],['07:55','Salida hacia UFV · coche'],['08:15–14:10','UFV · clases'],['14:10–14:40','Vuelta · autobús'],['14:45–15:15','Comida principal'],['17:00–18:00','Estudio / trabajos'],['18:00','Merienda'],['20:30–22:00','Rocket League'],['22:00','Cena']]},
+      {name:'Miércoles',items:[['07:30','Levantarse'],['08:00','Desayuno + batido y creatina'],['10:05–15:00','UFV · clases'],['15:00–15:30','Vuelta · autobús'],['15:40–16:10','Comida principal'],['17:00–18:00','Fuerza · A o B según rotación'],['18:10','Merienda postentreno'],['18:45–19:45','Estudio / trabajos'],['20:30–22:00','Rocket League'],['22:00','Cena']]},
+      {name:'Jueves',items:[['07:45','Levantarse'],['08:15','Desayuno + batido y creatina'],['09:25','Salida hacia UFV · autobús'],['10:05–15:00','UFV · clases'],['15:00–15:30','Vuelta · autobús'],['15:40–16:10','Comida principal'],['16:45–17:45','Estudio / trabajos'],['18:00','Merienda'],['20:30–22:00','Rocket League'],['22:00','Cena']]},
+      {name:'Viernes',items:[['08:00','Levantarse'],['08:30','Desayuno + batido y creatina'],['09:50','Salida hacia UFV · autobús'],['10:30–15:00','UFV · clases'],['15:00–15:30','Vuelta · autobús'],['15:40–16:10','Comida principal'],['17:00–18:00','Fuerza · A o B según rotación'],['18:10','Merienda postentreno'],['18:45–19:45','Estudio / trabajos'],['20:30–22:00','Rocket League'],['22:00','Cena']]},
+      {name:'Sábado',items:[['09:00','Levantarse'],['09:15','Desayuno + batido y creatina'],['11:30','Fruta + frutos secos (si hay hambre)'],['14:30','Comida principal'],['16:00–17:00','Estudio / trabajos (ajustable)'],['17:30','Merienda'],['20:30–22:00','Rocket League solo fin de semana en casa de mamá'],['22:00','Cena']]},
+      {name:'Domingo',items:[['09:00','Levantarse'],['09:15','Desayuno + batido y creatina'],['11:30','Fruta + frutos secos (si hay hambre)'],['14:30','Comida principal'],['16:00–17:00','Estudio / trabajos (ajustable)'],['17:30','Merienda'],['20:30–22:00','Rocket League solo fin de semana en casa de mamá'],['22:00','Cena']]}
+    ];
+    const water = [['09:00','400 ml'],['11:30','400 ml'],['14:30','400 ml'],['17:30','400 ml'],['20:00','400 ml']];
+    const esc = (v) => Utils.escapeHtml(String(v));
+    el.innerHTML = `<div class="card mb-md"><div class="row-between" style="gap:1rem;flex-wrap:wrap"><div><h2 class="card-title">Estructura de la semana</h2><p class="text-sm text-secondary">Horario de referencia recuperado de iCloud Calendar. Los horarios de clase y transporte pueden variar por festivos o cambios académicos.</p></div><span class="badge">Solo lectura · iCloud</span></div><p class="text-xs text-secondary mt-sm">Fuerza: tres sesiones semanales alternando los entrenamientos A y B. La rotación se mantiene como aparece en el calendario; los días puntuales de preparación para San Silvestre no se convierten en rutina permanente.</p></div>` +
+      `<div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">` + days.map(d=>`<article class="card"><h3 class="card-title mb-sm">${d.name}</h3><div class="stack-sm">${d.items.map(it=>`<div class="row-between" style="gap:.8rem;border-bottom:1px solid var(--border-subtle,#263244);padding:.45rem 0"><strong class="text-xs text-primary" style="min-width:88px">${esc(it[0])}</strong><span class="text-sm">${esc(it[1])}</span></div>`).join('')}</div></article>`).join('') + `</div>` +
+      `<div class="card mt-md"><h3 class="card-title mb-sm">Hidratación orientativa</h3><p class="text-sm text-secondary mb-sm">Recordatorios distribuidos durante el día. Ajusta la cantidad a la sed, el calor y el ejercicio; no es necesario beber de golpe.</p><div class="row-wrap">${water.map(x=>`<span class="badge">${x[0]} · ${x[1]}</span>`).join('')}</div></div>` +
+      `<div class="card mt-md"><h3 class="card-title mb-sm">Nutrición y recuperación</h3><div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem"><div><strong>Desayuno habitual</strong><p class="text-sm text-secondary">250 ml leche entera + 30 g proteína + 30–40 g crema de arroz + 1 plátano. Zumo y café; creatina 3–5 g cada día. En fin de semana, zumo opcional.</p></div><div><strong>Comidas principales</strong><p class="text-sm text-secondary">Mantén tu comida habitual: proteína, hidratos (arroz, pasta, patata o pan) y verdura. Ración suficiente, sin forzarte.</p></div><div><strong>Meriendas</strong><p class="text-sm text-secondary">Cambian por día: yogur griego con granola y nueces; tostadas con crema de cacahuete y plátano; o bocadillo de pavo/pollo y queso. Consulta la pauta del día en Nutrición.</p></div><div><strong>Cena y sueño</strong><p class="text-sm text-secondary">Cena habitual a las 22:00, salvo lunes en casa de tus abuelos. Objetivo de dormir: 00:00.</p></div></div></div>`;
   }
 
   function renderDashboard() {
@@ -7605,6 +7625,7 @@ function getStorageAdapterSafe() {
 function getViewContainerId(viewName) {
     const map = {
       inicio: 'view-inicio',
+      agenda: 'view-agenda',
       entrenamiento: 'view-entrenamiento',
       nutricion: 'view-nutricion',
       habitos: 'view-habitos',
@@ -7655,6 +7676,8 @@ function renderViewByName(viewName) {
 
     if (target === 'inicio' && typeof renderDashboard === 'function') {
       renderDashboard();
+    } else if (target === 'agenda' && typeof renderWeeklyPlan === 'function') {
+      renderWeeklyPlan();
     } else if (target === 'entrenamiento' && typeof renderWorkoutView === 'function') {
       renderWorkoutView();
     } else if (target === 'nutricion' && typeof renderNutritionView === 'function') {

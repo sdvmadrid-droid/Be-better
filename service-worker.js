@@ -1,6 +1,6 @@
 /* BE BETTER — Service Worker. Cache-first para recursos propios y navegación offline. */
 'use strict';
-const CACHE_NAME = 'be-better-shell-v1';
+const CACHE_NAME = 'be-better-shell-v2';
 const APP_SHELL = [
   './', './index.html', './styles.css', './manifest.json', './icon.svg',
   './services.js', './charts.js', './app.js'

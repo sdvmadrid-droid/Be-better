@@ -1,0 +1,29 @@
+CONFIGURACION PERSONAL · BE BETTER
+Actualización: 22/12/2026
+
+FUENTE DE PLANIFICACIÓN
+La vista «Plan semanal» traslada a Be Better la estructura recuperada de iCloud Calendar en modo de solo lectura. El calendario original no se modifica.
+
+ENTRENAMIENTO
+- Tres sesiones de fuerza por semana, alternando Entrenamiento A y Entrenamiento B según la rotación registrada en el calendario.
+- A: sentadilla goblet 3x8–12; press banca mancuernas 3x8–12; remo a una mano 3x8–12/lado; peso muerto rumano 3x8–12; elevaciones laterales 2x12–20; curl bíceps 2x10–15; plancha 3x30–45 s.
+- B: sentadilla búlgara 3x8–12/pierna; press inclinado (o plano) mancuernas 3x8–12; remo a una mano 3x8–12/lado; hip thrust 3x10–15; press militar 2x8–12; curl martillo 2x10–15; extensión tríceps 2x10–15.
+- Descansos: 90–120 s en básicos y 60–90 s en accesorios. Mantener 1–3 repeticiones en reserva y priorizar técnica.
+- Los entrenamientos específicos previos a San Silvestre son puntuales y no se convierten en rutina recurrente.
+
+NUTRICIÓN E HIDRATACIÓN
+- Desayuno habitual: 250 ml leche entera, 30 g proteína en polvo, 30–40 g crema de arroz y 1 plátano; zumo de naranja y café. Creatina 3–5 g cada día.
+- Comidas: comida habitual con proteína, hidratos y verdura; mantener ración suficiente sin forzarse.
+- Meriendas variables según día: yogur griego con granola y nueces; tostadas con crema de cacahuete y plátano; bocadillo de pavo/pollo y queso; batido postentreno.
+- Cena habitual a las 22:00; los lunes se cena en casa de los abuelos.
+- Recordatorios orientativos de agua: 400 ml a las 09:00, 11:30, 14:30, 17:30 y 20:00. Ajustar según sed, calor y ejercicio.
+
+RUTINA Y ESTUDIO
+- UFV, traslados, estudio, Rocket League, visita familiar de los lunes y objetivo de dormir a las 00:00 aparecen en la agenda semanal.
+- Rocket League martes a viernes; los fines de semana solo cuando el calendario indica estancia en casa de mamá.
+- Los fines de semana y los bloques de estudio pueden requerir ajustes por compromisos familiares.
+
+DATOS Y PRIVACIDAD
+- La agenda es una vista de consulta. No crea mealLogs, workoutLogs, consumos de agua, registros de peso ni hábitos completados.
+- No se ha escrito, movido ni eliminado ningún evento de iCloud Calendar.
+- Los horarios mostrados son una estructura de referencia; festivos y excepciones pueden modificar el calendario real.

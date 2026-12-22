@@ -1,26 +1,23 @@
-BE BETTER — INFORME DE INTEGRACIÓN Y VALIDACIÓN
+INFORME DE ACTUALIZACIÓN · BE BETTER
+Fecha: 22/12/2026
 
-Cambios realizados
-1. Recuperado charts.js original desde los archivos compartidos previamente; no se sustituyó por un stub.
-2. Añadida la vista #view-perfil y el contenedor #profile-content, que eran requeridos por renderProfileView() en app.js.
-3. Conectados los accesos «Perfil y datos» de escritorio y móvil a data-nav="perfil".
-4. Añadido el acceso Perfil a la barra inferior móvil y ajustada su cuadrícula a seis columnas. Be Better AI permanece accesible desde el acceso dedicado superior y el menú lateral.
-5. Creados manifest.json, icon.svg y service-worker.js funcionales para completar las ocho rutas locales acordadas.
-6. Service Worker con precaché del app shell, limpieza de cachés antiguas y fallback de navegación offline.
+CAMBIOS
+1. Nueva sección «Plan semanal» accesible desde la navegación de escritorio y móvil.
+2. Incorporación de la estructura de lunes a domingo: horarios de levantarse y desayuno, clases UFV, desplazamientos, comidas, meriendas, entrenamientos alternos A/B, estudio, tiempo de Rocket League, cenas, descanso y recordatorios de hidratación.
+3. Se incluyen las pautas alimentarias generales que constan en el calendario, sin inventar platos de comidas principales.
+4. Se documenta el contenido personal trasladado en CONFIGURACION_PERSONAL_BE_BETTER.txt.
 
-Pruebas automatizadas
-- Servicios / persistencia / DEMO / importación / validación de series: 18/18 superadas.
-- Motor de gráficos / API / anillo SVG: 5/5 superadas.
-- Integración HTML / IDs / siete destinos / siete vistas / recursos / perfil / CSS / Service Worker: 9/9 superadas.
-- Total: 32/32 comprobaciones automatizadas y estáticas superadas.
-- node --check: app.js, services.js, charts.js y service-worker.js sin errores de sintaxis.
-- manifest.json parseado correctamente.
+INTEGRIDAD DE DATOS
+- iCloud Calendar se consultó en modo de lectura. No se modificó ningún evento.
+- La agenda es planificación, no historial: no se crean registros de entrenamientos, comidas, agua, suplementos o peso.
+- No se sustituyen ni reinician datos persistentes de Be Better.
+- Se mantiene la separación entre el plan previsto y los registros reales del usuario.
 
-Limitación de pruebas de navegador
-Se intentó ejecutar Chromium mediante Playwright tanto con file:// como con localhost. El entorno devolvió ERR_BLOCKED_BY_ADMINISTRATOR en ambos casos antes de cargar la página. No se pudo comprobar visualmente la interacción real, el responsive mediante renderizado, ni el registro del Service Worker en un navegador. No se declara esa parte como superada.
+VALIDACIÓN
+- node --check app.js: correcto.
+- manifest.json: JSON válido.
+- Se comprobó que la vista agenda, su identificador, los enlaces de navegación y el renderizador existen.
+- No se pudo realizar una validación visual interactiva en Chromium por el bloqueo del entorno (ERR_BLOCKED_BY_ADMINISTRATOR). Por tanto, no se afirma una prueba visual de navegador ni una instalación PWA real.
 
-Recomendación antes de publicar
-Probar el ZIP extraído en HTTPS (GitHub Pages sirve para validar PWA) y realizar una primera apertura con datos vacíos. Antes de importar o borrar datos personales, exportar una copia de seguridad.
-
-IA
-El módulo Be Better AI continúa expresamente en modo local de demostración. No incluye una API key ni realiza llamadas directas a OpenAI.
+NOTAS
+Los eventos recuperados reflejan la planificación guardada en iCloud y pueden existir excepciones por festivos o cambios de horario. La vista es una representación práctica de referencia; el calendario original sigue siendo la fuente de verdad.
