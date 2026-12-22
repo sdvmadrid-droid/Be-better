@@ -5240,6 +5240,91 @@ function renderNutritionView() {
     const totals = getNutritionTotalsForDate(dateKey);
     const dayMeals = getMealsForDate(dateKey);
 
+    // Plan nutricional previsto según la agenda semanal. No crea registros de comidas ni de agua.
+    const weekday = parseDateKeyLocal(dateKey).getDay();
+    const nutritionPlanByDay = {
+      1: {
+        breakfastTime: '08:00',
+        breakfast: 'Batido: 250 ml de leche entera + 30 g de proteína en polvo + 30–40 g de crema de arroz + 1 plátano. Acompañar con zumo de naranja y café. Creatina: 3–5 g.',
+        snackTime: '11:50',
+        snack: '1 plátano + 20 g de almendras o nueces.',
+        snackNote: 'Tentempié pequeño; no sustituye a la merienda.',
+        snackPmTime: '17:40',
+        snackPm: 'Después de entrenar y para llevar: 1 plátano + 250 ml de leche entera, o un pequeño bocadillo de 60 g de pan con pavo.'
+      },
+      2: {
+        breakfastTime: '07:15',
+        breakfast: 'Batido: 250 ml de leche entera + 30 g de proteína en polvo + 30–40 g de crema de arroz + 1 plátano. Acompañar con zumo de naranja y café. Creatina: 3–5 g.',
+        snackTime: '10:55',
+        snack: 'Mini bocadillo: 60 g de pan + 40–50 g de pavo y una loncha de queso.',
+        snackNote: 'Fácil de llevar y comer durante el descanso.',
+        snackPmTime: '18:00',
+        snackPm: 'Yogur griego natural 200 g + 35–40 g de granola + 15–20 g de nueces.'
+      },
+      3: {
+        breakfastTime: '08:00',
+        breakfast: 'Batido: 250 ml de leche entera + 30 g de proteína en polvo + 30–40 g de crema de arroz + 1 plátano. Acompañar con zumo de naranja y café. Creatina: 3–5 g.',
+        snackTime: '11:50',
+        snack: 'Yogur griego natural 150–170 g + 25–30 g de granola.',
+        snackNote: 'Llevar en bolsa térmica si no puedes refrigerarlo.',
+        snackPmTime: '18:10',
+        snackPm: 'Después de entrenar: bocadillo con 80 g de pan + 60–80 g de pavo o pollo + 1 loncha de queso. Añadir una pieza de fruta si sigues con hambre.'
+      },
+      4: {
+        breakfastTime: '08:15',
+        breakfast: 'Batido: 250 ml de leche entera + 30 g de proteína en polvo + 30–40 g de crema de arroz + 1 plátano. Acompañar con zumo de naranja y café. Creatina: 3–5 g.',
+        snackTime: '11:50',
+        snack: '1 plátano + 20 g de nueces o almendras.',
+        snackNote: 'Tentempié de media mañana.',
+        snackPmTime: '18:00',
+        snackPm: '2 tostadas (unos 80 g de pan) + 15–20 g de crema de cacahuete + 1 plátano. Si resulta mucha cantidad, tomar la fruta aparte más tarde.'
+      },
+      5: {
+        breakfastTime: '08:30',
+        breakfast: 'Batido: 250 ml de leche entera + 30 g de proteína en polvo + 30–40 g de crema de arroz + 1 plátano. Acompañar con zumo de naranja y café. Creatina: 3–5 g.',
+        snackTime: '11:50',
+        snack: 'Mini bocadillo: 60 g de pan + 40–50 g de pavo o queso.',
+        snackNote: 'Tentempié fácil de llevar.',
+        snackPmTime: '18:10',
+        snackPm: 'Después de entrenar: batido con 250 ml de leche entera + 1 plátano + 30 g de avena + 15 g de crema de cacahuete. No añadir proteína en polvo si ya alcanzas tu objetivo diario.'
+      },
+      6: {
+        breakfastTime: '09:15',
+        breakfast: 'Batido: 250 ml de leche + 30 g de proteína + 30–40 g de crema de arroz + 1 plátano. Zumo si apetece. Creatina: 3–5 g. Si no entra todo, dividir el batido.',
+        snackTime: '11:30',
+        snack: '1 pieza de fruta + 20 g de frutos secos, si tienes hambre entre desayuno y comida.',
+        snackNote: 'Opcional según hambre.',
+        snackPmTime: '17:30',
+        snackPm: 'Yogur griego 200 g + 40 g de granola + 15 g de nueces. Si tienes más hambre, añadir una fruta.'
+      },
+      0: {
+        breakfastTime: '09:15',
+        breakfast: 'Batido: 250 ml de leche + 30 g de proteína + 30–40 g de crema de arroz + 1 plátano. Zumo si apetece. Creatina: 3–5 g. Si no entra todo, dividir el batido.',
+        snackTime: '11:30',
+        snack: '1 pieza de fruta + 20 g de frutos secos, si tienes hambre entre desayuno y comida.',
+        snackNote: 'Opcional según hambre.',
+        snackPmTime: '17:30',
+        snackPm: 'Bocadillo de 70–80 g de pan con queso y pavo, más una pieza de fruta.'
+      }
+    };
+    const nutritionPlan = nutritionPlanByDay[weekday];
+    const waterPlan = [
+      { time: '09:00', label: 'Mañana' },
+      { time: '11:30', label: 'Media mañana' },
+      { time: '14:30', label: 'Comida' },
+      { time: '17:30', label: 'Tarde' },
+      { time: '20:00', label: 'Noche' }
+    ];
+    const nutritionPlanHtml =
+      `<div class="card mb-md">` +
+      `<div class="row-between mb-sm" style="gap:0.5rem;flex-wrap:wrap;"><h3 class="card-title">Plan previsto para este día</h3><span class="badge">Según calendario · no registrado</span></div>` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.75rem;">` +
+      `<div class="card" style="padding:0.85rem;background:rgba(13,20,32,0.55);"><div class="row-between mb-xs"><strong class="text-sm text-primary">Desayuno</strong><span class="badge">${nutritionPlan.breakfastTime}</span></div><p class="text-xs text-secondary">${Utils.escapeHtml(nutritionPlan.breakfast)}</p></div>` +
+      `<div class="card" style="padding:0.85rem;background:rgba(13,20,32,0.55);"><div class="row-between mb-xs"><strong class="text-sm text-primary">Tentempié de media mañana</strong><span class="badge">${nutritionPlan.snackTime}</span></div><p class="text-xs text-secondary">${Utils.escapeHtml(nutritionPlan.snack)}</p><p class="text-xs text-secondary">${Utils.escapeHtml(nutritionPlan.snackNote)}</p></div>` +
+      `<div class="card" style="padding:0.85rem;background:rgba(13,20,32,0.55);"><div class="row-between mb-xs"><strong class="text-sm text-primary">Merienda de tarde</strong><span class="badge">${nutritionPlan.snackPmTime}</span></div><p class="text-xs text-secondary">${Utils.escapeHtml(nutritionPlan.snackPm)}</p></div>` +
+      `<div class="card" style="padding:0.85rem;background:rgba(13,20,32,0.55);"><div class="row-between mb-xs"><strong class="text-sm text-primary">Recordatorios de agua</strong><span class="badge">400 ml cada toma</span></div><div class="row-wrap" style="gap:0.35rem;">${waterPlan.map((item) => `<span class="badge">${item.time} · ${item.label}</span>`).join('')}</div><p class="text-xs text-secondary mt-xs">Total orientativo: 2.000 ml repartidos. Ajustar según sed, calor y ejercicio; no hace falta beber de golpe.</p></div>` +
+      `</div><p class="text-xs text-secondary mt-sm">La planificación es orientativa. Marca o registra en los controles inferiores únicamente lo que hayas consumido realmente.</p></div>`;
+
     let balanceBadge = '';
     if (goals.dailyCaloriesTarget === null) {
       balanceBadge = `<span class="badge">Objetivo: Sin configurar</span>`;
@@ -5338,6 +5423,7 @@ function renderNutritionView() {
       `</div>` +
       `</div>` +
       `</div>` +
+      nutritionPlanHtml +
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;" class="mb-md">` +
       `<div class="card">` +
       `<div class="row-between mb-sm" style="flex-wrap:wrap;gap:0.4rem;">` +
