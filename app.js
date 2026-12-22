@@ -797,7 +797,8 @@
 
   /* ------------------------------------------------------------------------
    * 2.1 UTILIDADES LOCALES DE FECHA, ESTADO Y FORMATO
-   * --------------------------------------------------------------------- */  const DASH_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+   * --------------------------------------------------------------------- */
+  const DASH_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const DASH_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
   const ACTIVITY_CATEGORY_LABELS = {
@@ -1596,7 +1597,8 @@ function formatElapsedCompact(startedAt) {
 
     if (summary.isRest) {
       return (
-        `<div class="card">` +        `<div class="row-between mb-xs">` +
+        `<div class="card">` +
+        `<div class="row-between mb-xs">` +
         `<span class="text-xs text-secondary">Entrenamiento hoy</span>` +
         `<span class="badge">Descanso</span>` +
         `</div>` +
@@ -2395,7 +2397,8 @@ function getWorkoutTabValue(el) {
     if (ui.restTimer.running) {
       pauseRestTimer();
     } else if (ui.restTimer.finished || ui.restTimer.remainingSec <= 0) {
-      resetRestTimer();      startRestTimer();
+      resetRestTimer();
+      startRestTimer();
     } else {
       startRestTimer();
     }
@@ -3194,7 +3197,8 @@ function discardActiveSession() {
             notifyUser('La rutina ya no existe.', 'warning');
             if (typeof closeModal === 'function') closeModal();
             renderWorkoutView();
-            return;          }
+            return;
+          }
           target.name = nameRes.value;
           target.type = type;
           target.daysOfWeek = daysOfWeek;
@@ -3994,6 +3998,7 @@ function renderHistoryTab(container) {
     const totalMinutes = logs.reduce((sum, w) => sum + (Number(w.durationMin) || 0), 0);
     const totalVolume = logs.reduce((sum, w) => sum + (Number(w.totalVolumeKg) || 0), 0);
     const totalDistanceKm = logs.reduce((sum, w) => sum + ((w.cardio && Number(w.cardio.distanceKm)) || 0), 0);
+
     const bestByExercise = new Map();
     logs.forEach((log) => {
       (Array.isArray(log.exercises) ? log.exercises : []).forEach((ex) => {
@@ -4792,7 +4797,8 @@ function openCustomWaterModal(dateKey = getNutritionDateKey()) {
       if (!kcalRes.ok) errors.calories = kcalRes.error;
 
       const timeVal = String(fd.get('time') || '').trim();
-      if (timeVal && !DASH_TIME_RE.test(timeVal)) {        errors.time = 'Introduce una hora válida (HH:MM).';
+      if (timeVal && !DASH_TIME_RE.test(timeVal)) {
+        errors.time = 'Introduce una hora válida (HH:MM).';
       }
 
       const pRes = validateNutritionNumber(form.querySelector('[name="protein"]'), {
@@ -5592,6 +5598,7 @@ function isHabitCompletedOnDate(habitId, dateKey) {
     } else {
       dayMap[habitId] = true;
     }
+
     if (Object.keys(dayMap).length > 0) {
       state.habitLogs[targetDate] = dayMap;
     } else {
@@ -6390,6 +6397,7 @@ function renderHabitsView() {
       notifyUser('El sistema de modales aún no está disponible.', 'warning');
       return;
     }
+
     const existing = measurementId && Array.isArray(state.measurements)
       ? state.measurements.find((m) => m && m.id === measurementId)
       : null;
@@ -7189,6 +7197,7 @@ function addExtraRestDate(dateKey) {
       notifyUser('Esa fecha ya está registrada como descanso puntual.', 'info');
       return false;
     }
+
     const previousState = Utils.deepClone(state);
     if (!state.profile || typeof state.profile !== 'object') state.profile = {};
     state.profile.extraRestDates = [...current, clean].sort();
