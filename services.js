@@ -797,7 +797,8 @@
       { id: 'hb_demo_creatine', name: 'Tomar creatina', category: 'Suplementación', isTrainingHabit: false, active: true, order: 2, isDemo: true },
       { id: 'hb_demo_water', name: 'Beber suficiente agua', category: 'Hidratación', isTrainingHabit: false, active: true, order: 3, isDemo: true },
       { id: 'hb_demo_snack', name: 'Realizar la merienda', category: 'Nutrición', isTrainingHabit: false, active: true, order: 4, isDemo: true },
-      { id: 'hb_demo_train', name: 'Entrenar', category: 'Entrenamiento', isTrainingHabit: true, active: true, order: 5, isDemo: true },      { id: 'hb_demo_study', name: 'Estudiar', category: 'Desarrollo', isTrainingHabit: false, active: true, order: 6, isDemo: true },
+      { id: 'hb_demo_train', name: 'Entrenar', category: 'Entrenamiento', isTrainingHabit: true, active: true, order: 5, isDemo: true },
+      { id: 'hb_demo_study', name: 'Estudiar', category: 'Desarrollo', isTrainingHabit: false, active: true, order: 6, isDemo: true },
       { id: 'hb_demo_sleep', name: 'Cumplir el horario de sueño', category: 'Recuperación', isTrainingHabit: false, active: true, order: 7, isDemo: true }
     ];
 
