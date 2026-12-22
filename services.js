@@ -1229,6 +1229,31 @@
         }
         const parsed = JSON.parse(raw);
         let state = normalizeState(parsed);
+
+        // Migración conservadora de las rutinas personales antiguas a la plantilla A/B.
+        // Solo se ejecuta si detecta intactas las tres plantillas iniciales; no toca registros ni rutinas personalizadas.
+        if (state.meta.personalSetupVersion === 1) {
+          const legacySpecs = [
+            { id: 'rt_personal_monday', name: 'Lunes · Tren superior A', exerciseIds: ['ex_p_mon_1','ex_p_mon_2','ex_p_mon_3','ex_p_mon_4','ex_p_mon_5'] },
+            { id: 'rt_personal_wednesday', name: 'Miércoles · Tren inferior y core', exerciseIds: ['ex_p_wed_1','ex_p_wed_2','ex_p_wed_3','ex_p_wed_4','ex_p_wed_5'] },
+            { id: 'rt_personal_friday', name: 'Viernes · Tren superior B', exerciseIds: ['ex_p_fri_1','ex_p_fri_2','ex_p_fri_3','ex_p_fri_4','ex_p_fri_5'] }
+          ];
+          const legacyRoutines = legacySpecs.map((spec) => state.routines.find((routine) => routine.id === spec.id));
+          const legacyIsUntouched = legacyRoutines.every((routine, index) =>
+            routine &&
+            routine.name === legacySpecs[index].name &&
+            Array.isArray(routine.exercises) &&
+            routine.exercises.length === legacySpecs[index].exerciseIds.length &&
+            routine.exercises.every((exercise, exerciseIndex) => exercise.id === legacySpecs[index].exerciseIds[exerciseIndex])
+          );
+          if (legacyIsUntouched) {
+            const personalTemplate = DemoData.createPersonalState();
+            const legacyIds = new Set(legacySpecs.map((spec) => spec.id));
+            state.routines = state.routines.filter((routine) => !legacyIds.has(routine.id)).concat(personalTemplate.routines);
+            state.meta.personalSetupVersion = 2;
+            this.save(state);
+          }
+        }
         const hasUserContent = state.routines.length || state.workoutLogs.length || state.mealLogs.length ||
           state.habits.length || state.weightLogs.length || state.measurements.length ||
           Object.keys(state.waterLogs || {}).length || state.profile.name || state.profile.currentWeight !== null;
