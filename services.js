@@ -910,45 +910,39 @@
       };
       const routines = [
         {
-          id: 'rt_personal_monday', name: 'Lunes · Tren superior A', type: 'strength',
-          scheduledDays: [1], estimatedDurationMin: 50,
-          notes: 'Plantilla inicial editable. Tres series por ejercicio; trabajar cerca del fallo técnico, sin sacrificar la técnica.', isDemo: false,
+          id: 'rt_personal_a', name: 'Rutina A · Cuerpo completo', type: 'strength',
+          scheduledDays: [1, 3, 5], estimatedDurationMin: 55,
+          notes: 'Sesión de cuerpo completo. Alternancia semanal: semana 1 A/B/A; semana 2 B/A/B. Repetir el ciclo. Mantener 1–3 repeticiones en reserva y priorizar técnica.',
+          isDemo: false,
           exercises: [
-            { id: 'ex_p_mon_1', name: 'Press de banca con barra', muscleGroup: 'Pecho', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: 'Registrar el peso real al comenzar.' },
-            { id: 'ex_p_mon_2', name: 'Remo con mancuerna a una mano', muscleGroup: 'Espalda', targetSets: 3, targetReps: '8-12 por lado', targetWeightKg: 0, restSec: 90, notes: '' },
-            { id: 'ex_p_mon_3', name: 'Press militar con mancuernas', muscleGroup: 'Hombros', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 90, notes: '' },
-            { id: 'ex_p_mon_4', name: 'Curl de bíceps con mancuernas', muscleGroup: 'Bíceps', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' },
-            { id: 'ex_p_mon_5', name: 'Extensión de tríceps con mancuerna', muscleGroup: 'Tríceps', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' }
+            { id: 'ex_p_a_1', name: 'Sentadilla goblet con mancuerna', muscleGroup: 'Piernas', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: '' },
+            { id: 'ex_p_a_2', name: 'Press banca con mancuernas', muscleGroup: 'Pecho', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: 'Banco plano.' },
+            { id: 'ex_p_a_3', name: 'Remo con mancuerna a una mano', muscleGroup: 'Espalda', targetSets: 3, targetReps: '8-12 por lado', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_a_4', name: 'Peso muerto rumano con mancuernas', muscleGroup: 'Isquios y glúteos', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: '' },
+            { id: 'ex_p_a_5', name: 'Elevaciones laterales', muscleGroup: 'Hombros', targetSets: 2, targetReps: '12-20', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_a_6', name: 'Curl de bíceps con mancuernas', muscleGroup: 'Bíceps', targetSets: 2, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_a_7', name: 'Plancha', muscleGroup: 'Core', targetSets: 3, targetReps: '30-45 s', targetWeightKg: 0, restSec: 60, notes: '' }
           ]
         },
         {
-          id: 'rt_personal_wednesday', name: 'Miércoles · Tren inferior y core', type: 'strength',
-          scheduledDays: [3], estimatedDurationMin: 50,
-          notes: 'Plantilla inicial editable. Ajustar el rango y la carga a tu nivel actual.', isDemo: false,
+          id: 'rt_personal_b', name: 'Rutina B · Cuerpo completo', type: 'strength',
+          scheduledDays: [1, 3, 5], estimatedDurationMin: 55,
+          notes: 'Sesión de cuerpo completo. Alternancia semanal: semana 1 A/B/A; semana 2 B/A/B. Repetir el ciclo. Mantener 1–3 repeticiones en reserva y priorizar técnica.',
+          isDemo: false,
           exercises: [
-            { id: 'ex_p_wed_1', name: 'Sentadilla goblet con mancuerna', muscleGroup: 'Piernas', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 120, notes: '' },
-            { id: 'ex_p_wed_2', name: 'Peso muerto rumano con mancuernas', muscleGroup: 'Isquios y glúteos', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: '' },
-            { id: 'ex_p_wed_3', name: 'Zancadas con mancuernas', muscleGroup: 'Piernas', targetSets: 3, targetReps: '8-12 por pierna', targetWeightKg: 0, restSec: 90, notes: '' },
-            { id: 'ex_p_wed_4', name: 'Elevación de gemelos', muscleGroup: 'Gemelos', targetSets: 3, targetReps: '12-20', targetWeightKg: 0, restSec: 60, notes: '' },
-            { id: 'ex_p_wed_5', name: 'Plancha', muscleGroup: 'Core', targetSets: 3, targetReps: '30-60 s', targetWeightKg: 0, restSec: 45, notes: '' }
-          ]
-        },
-        {
-          id: 'rt_personal_friday', name: 'Viernes · Tren superior B', type: 'strength',
-          scheduledDays: [5], estimatedDurationMin: 50,
-          notes: 'Plantilla inicial editable. Tres series por ejercicio; progresar gradualmente.', isDemo: false,
-          exercises: [
-            { id: 'ex_p_fri_1', name: 'Press inclinado con mancuernas', muscleGroup: 'Pecho', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: '' },
-            { id: 'ex_p_fri_2', name: 'Remo con barra', muscleGroup: 'Espalda', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 90, notes: '' },
-            { id: 'ex_p_fri_3', name: 'Elevaciones laterales', muscleGroup: 'Hombros', targetSets: 3, targetReps: '12-15', targetWeightKg: 0, restSec: 60, notes: '' },
-            { id: 'ex_p_fri_4', name: 'Curl martillo', muscleGroup: 'Bíceps', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' },
-            { id: 'ex_p_fri_5', name: 'Flexiones', muscleGroup: 'Pecho y tríceps', targetSets: 3, targetReps: '8-15', targetWeightKg: 0, restSec: 60, notes: 'Dejar 1-2 repeticiones en reserva si la técnica se deteriora.' }
+            { id: 'ex_p_b_1', name: 'Sentadilla búlgara con mancuernas', muscleGroup: 'Piernas', targetSets: 3, targetReps: '8-12 por pierna', targetWeightKg: 0, restSec: 120, notes: '' },
+            { id: 'ex_p_b_2', name: 'Press inclinado con mancuernas', muscleGroup: 'Pecho', targetSets: 3, targetReps: '8-12', targetWeightKg: 0, restSec: 120, notes: 'Si no es posible inclinar el banco, usar press plano.' },
+            { id: 'ex_p_b_3', name: 'Remo con mancuerna a una mano', muscleGroup: 'Espalda', targetSets: 3, targetReps: '8-12 por lado', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_b_4', name: 'Hip thrust con barra o mancuerna', muscleGroup: 'Glúteos', targetSets: 3, targetReps: '10-15', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_b_5', name: 'Press militar con mancuernas', muscleGroup: 'Hombros', targetSets: 2, targetReps: '8-12', targetWeightKg: 0, restSec: 90, notes: '' },
+            { id: 'ex_p_b_6', name: 'Curl martillo con mancuernas', muscleGroup: 'Bíceps y antebrazo', targetSets: 2, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' },
+            { id: 'ex_p_b_7', name: 'Extensión de tríceps con mancuerna', muscleGroup: 'Tríceps', targetSets: 2, targetReps: '10-15', targetWeightKg: 0, restSec: 60, notes: '' }
           ]
         }
       ];
       return {
         schemaVersion: SCHEMA_VERSION,
-        meta: { onboardingCompleted: true, hasDemoData: false, demoBannerDismissed: true, demoWaterAmounts: {}, demoSupplementEntries: {}, createdAt: now, updatedAt: now, lastSyncAt: null, personalSetupVersion: 1 },
+        meta: { onboardingCompleted: true, hasDemoData: false, demoBannerDismissed: true, demoWaterAmounts: {}, demoSupplementEntries: {}, createdAt: now, updatedAt: now, lastSyncAt: null, personalSetupVersion: 2 },
         profile, routines, activeSession: null, workoutLogs: [], mealLogs: [], waterLogs: {},
         supplements: [{ id: 'sup_creatine_personal', name: 'Creatina monohidrato', dose: '5 g', timeHint: 'A diario, con una comida o el batido', isCore: true, isDemo: false }],
         supplementLogs: {},
